@@ -1,0 +1,26 @@
+<!-- Adapted from Real Estate Agent by ManyPixels, gallery asset real-estate-agent-79. https://www.manypixels.co/gallery?41120650_page=29 -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="81 67 250 283" xml:space="preserve" width="250" height="283">
+  <g id="house">
+    <linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="176.4104" y1="185.0098" x2="213.4004" y2="245.5297" gradientTransform="matrix(1 0 0 -1 0 502)">
+      <stop offset="0" style="stop-color:#6182E0;stop-opacity:0" />
+      <stop offset="1" style="stop-color:#42210B" />
+    </linearGradient>
+    <polyline points="316.4,267.2 192.7,335.7 95.1,270.8 156.9,239.6  " fill="url(#SVGID_1_)" />
+    <polyline points="209.4,87.4 209.4,107.2 231.1,119.5 231.8,97.1  " fill="#6182E0" />
+    <polyline points="209.4,87.4 209.4,107.2 231.1,119.5 231.8,97.1  " opacity="0.3" fill="#181816" />
+    <polyline points="241.1,94.2 241.1,124.9 231.1,119.5 230.4,99.9  " fill="#6182E0" />
+    <polyline points="241.1,94.2 241.1,124.9 231.1,119.5 230.4,99.9  " opacity="0.5" fill="#181816" />
+    <polygon points="209.4,87.4 219.7,81.4 241.1,94.2 230.4,99.9  " fill="#6182E0" />
+    <polygon points="141.5,176.7 141.5,254.5 236.3,309.1 236.3,231.2  " fill="#55B8EC" />
+    <polygon points="236.3,231.2 277.2,143.9 316.4,189.9 316.4,267.2 236.3,309.1  " fill="#55B8EC" />
+    <polygon points="236.3,231.2 277.2,143.9 316.4,189.9 316.4,267.2 236.3,309.1  " opacity="0.3" fill="#181816" />
+    <polygon points="294.2,278.8 294.2,223.1 268.1,238.2 268.1,292.5  " fill="#42210B" />
+    <polygon points="294.2,223.1 298.5,220.1 298.5,276.6 294.2,278.8  " fill="#723100" />
+    <polyline points="151.7,211.5 149.3,209.9 149.3,235.4 174.6,249.5 176.7,248  " fill="#723100" />
+    <polygon points="151.7,211.5 151.7,233.9 176.7,248 176.7,226.8  " fill="#42210B" />
+    <polyline points="192.7,231.3 190.3,229.7 190.3,255.1 215.6,269.2 217.7,267.8  " fill="#723100" />
+    <polygon points="192.7,231.3 192.7,253.6 217.7,267.8 217.7,246.6  " fill="#42210B" />
+    <polygon points="236.3,231.2 277.2,143.9 179.9,86.1 141.5,176.7  " fill="#6182E0" />
+    <polygon points="236.3,231.2 277.2,143.9 179.9,86.1 141.5,176.7  " opacity="0.5" fill="#181816" />
+  </g>
+</svg>

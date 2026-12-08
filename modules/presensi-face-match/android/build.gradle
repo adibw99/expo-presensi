@@ -1,0 +1,18 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'id.go.beacukai.kualanamu.facematch'
+version = '1.0.0'
+
+android {
+  namespace 'id.go.beacukai.kualanamu.facematch'
+}
+
+dependencies {
+  implementation 'androidx.exifinterface:exifinterface:1.4.2'
+  implementation 'com.google.mlkit:face-detection:16.1.7'
+  implementation 'com.google.ai.edge.litert:litert:1.4.2'
+  implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2'
+}

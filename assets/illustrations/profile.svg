@@ -1,0 +1,27 @@
+<!-- Adapted from User Profile by ManyPixels, gallery asset user-profile-53. https://www.manypixels.co/gallery?41120650_page=5 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" viewBox="173 171 170 175" width="170" height="175">
+  <defs>
+    <linearGradient id="linear-gradient" x1="463.51" y1="3552.06" x2="468.74" y2="3630.93" gradientTransform="translate(-42.48 3849.63) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity="0" />
+      <stop offset=".99" stop-color="#000" />
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="436.31" y1="3607.21" x2="448.42" y2="3608.96" ns1:href="#linear-gradient" />
+    <linearGradient id="linear-gradient-3" x1="-565.17" y1="3607.21" x2="-553.06" y2="3608.96" gradientTransform="translate(-109.28 3849.63) rotate(-180)" ns1:href="#linear-gradient" />
+    <linearGradient id="linear-gradient-4" x1="445.11" y1="3516" x2="402.99" y2="3661.31" ns1:href="#linear-gradient" />
+    <linearGradient id="linear-gradient-5" x1="-577.76" y1="3565.08" x2="-586.79" y2="3601.47" gradientTransform="translate(-317.06 3849.63) rotate(-180)" ns1:href="#linear-gradient" />
+    <linearGradient id="linear-gradient-6" x1="127.77" y1="3564.83" x2="118.74" y2="3601.21" ns1:href="#linear-gradient" />
+  </defs>
+  <g id="character_2">
+    <path d="M333.92,255.9c0,41.95-34.03,75.96-75.98,75.95-13.45,0-26.66-3.58-38.27-10.35l3.1,2.81-37.3,12.79,12.57-34.49c-25.79-33.08-19.87-80.8,13.2-106.58,33.08-25.79,80.8-19.87,106.58,13.2,10.4,13.34,16.05,29.76,16.05,46.68h.05Z" stroke-width="0px" opacity=".18" fill="#55B8EC" />
+    <path d="M244.72,281.48s-20.88.42-31.49,17.85c0,0-7.27,24.97-6.54,30.28l16.13-5.28c8.04,4.49,20.12,7.93,37.29,7.16,32.39-1.44,46.97-17.85,46.97-17.85,0,0-3.43-23.24-22.59-28.52-19.16-5.28-39.78-3.63-39.78-3.63Z" stroke-width="0px" fill="#55B8EC" />
+    <path d="M290.11,253.69c2.63-13.42,4.99-34.13-4.25-38.37l-6.06-.28s-4.45-10.3-22.25-8.62-35.75,16.68-27.64,41.06c4.21,12.64-3.27,31.04-3.27,31.04l26.19-.1,40.43-1.28h0c-3.62-7.25-4.73-15.5-3.15-23.45Z" stroke-width="0px" fill="#404040" />
+    <path d="M286.14,233.04s5.14,32.5-7.78,36.66c-2.85,1.69-6.27,2.13-9.45,1.21v10.28s-13.04,9.86-23.74-.7v-26.52s1.21-16.16,4.45-14.44c.74.4,7.27-.28,8.33-12.11,0,0,14.99-6.67,21.93-2.08,6.94,4.59,6.25,7.7,6.25,7.7Z" stroke-width="0px" fill="#ffaa71" />
+    <path d="M268.92,270.95s-7.91-2.08-10.83-5.69c0,0,4.02,15.83,10.83,15.98v-10.28Z" stroke-width="0px" fill="url(#linear-gradient-5)" />
+    <path d="M275.4,223.62c-4.01,0-8.37.57-11.19,3.4-3.49,3.5-3.4,9.07-4.93,13.77-1.13,3.58-3.38,6.7-6.43,8.89-3.08,2.17-6.91,3.02-10.62,2.34-.76-.08-1.46-.47-1.93-1.08-.26-.54-.34-1.15-.25-1.74.35-6.66,1.14-13.55,4.58-19.26,1.92-3.15,4.57-5.8,7.73-7.72,1.83-1.17,3.9-1.93,6.06-2.23,4.24-.48,8.36,1.4,12.2,3.26" stroke-width="0px" fill="#404040" />
+    <path d="M244.59,280.43s-4.52.69-4.37,3.96.69,13.12,5.77,10.76,9.37-9.51,9.37-9.51l-10.77-5.21Z" stroke-width="0px" fill="#fff" />
+    <path d="M268.05,280.43s4.52.69,4.38,3.96-.7,13.12-5.77,10.76c-5.06-2.36-9.37-9.51-9.37-9.51l10.76-5.21Z" stroke-width="0px" fill="#fff" />
+    <circle cx="256.07" cy="298.64" r="2.51" stroke-width="0px" fill="#fff" />
+    <circle cx="256.07" cy="307.5" r="2.51" stroke-width="0px" fill="#fff" />
+    <circle cx="256.07" cy="316.37" r="2.51" stroke-width="0px" fill="#fff" />
+  </g>
+</svg>
