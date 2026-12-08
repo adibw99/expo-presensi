@@ -75,7 +75,7 @@ export function Brand() {
         aria-hidden
         loading="eager"
       />
-      <View>
+      <View style={s.flex}>
         <Text style={s.brandTitle}>PPNPN BeKNO</Text>
         <Text style={s.brandSub}>KPPBC TMP B Kuala Namu</Text>
       </View>

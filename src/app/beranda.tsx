@@ -2,10 +2,10 @@ import { router, type Href } from 'expo-router';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { GalleryIcon, type GalleryIconName } from '@/components/gallery-artwork';
-import { Avatar, Button, Card, Icon, PunchTimes, QueryStatus, Screen, Section, Tag, useUi } from '@/components/ppnpn-ui';
+import { Avatar, Button, Card, Icon, IconButton, PunchTimes, QueryStatus, Screen, Section, Tag, useUi } from '@/components/ppnpn-ui';
 import { ScheduleWorkDays, ShiftSummary } from '@/components/schedule-card';
 import { useApiQuery } from '@/hooks/use-api-query';
-import type { Dashboard, Envelope, Schedule } from '@/lib/api';
+import type { Dashboard, Envelope, NotificationPage, Schedule } from '@/lib/api';
 import { assignedShifts, recordedShift, workingShifts } from '@/lib/attendance-shifts';
 import { dateLabel, timeLabel, today } from '@/lib/format';
 import { createThemeHook } from '@/lib/theme';
@@ -22,6 +22,7 @@ export default function HomeScreen() {
   const styles = useStyles();
   const wide = useWindowDimensions().width >= 720;
   const query = useApiQuery<Envelope<Dashboard>>('/dashboard');
+  const notifications = useApiQuery<Pick<NotificationPage, 'unread_count'>>('/notifications?per_page=1', { refreshOnResume: true });
   const dashboard = query.data?.data;
   const attendance = dashboard?.today_attendance;
   const activeShift = attendance ? recordedShift(attendance) : undefined;
@@ -34,10 +35,9 @@ export default function HomeScreen() {
   const action = pendingReview ? 'Lihat status presensi' : dashboard?.can_start_overtime ? 'Presensi lembur' :
     dashboard?.next_action === 'check_in' && schedule && workingShifts(schedule).length ? 'Presensi masuk' :
     dashboard?.next_action === 'check_out' && schedule ? 'Presensi pulang' : 'Lihat presensi';
-  return <Screen tabs refresh={query.refresh} refreshing={query.pending && Boolean(dashboard)}
-    action={dashboard && <Pressable accessibilityRole="button" accessibilityLabel="Buka akun" onPress={() => router.navigate('/akun')}>
-      <Avatar name={dashboard.user.name} url={dashboard.user.avatar_url} />
-    </Pressable>}>
+  return <Screen tabs refresh={() => void Promise.all([query.refresh(), notifications.refresh()])}
+    refreshing={Boolean(dashboard) && (query.pending || notifications.pending)}
+    action={<HomeHeaderActions user={dashboard?.user} unread={notifications.data?.unread_count ?? 0} />}>
     <QueryStatus pending={query.pending} error={query.error} hasData={Boolean(dashboard)} retry={query.refresh} />
     {dashboard && <>
       <View style={s.stack}>
@@ -74,6 +74,25 @@ export default function HomeScreen() {
   </Screen>;
 }
 
+function HomeHeaderActions({ user, unread }: { user?: Dashboard['user']; unread: number }) {
+  const { s } = useUi();
+  const styles = useStyles();
+
+  return <View style={s.row}>
+    <View>
+      <IconButton icon={unread > 0 ? 'notifications' : 'notifications-outline'}
+        label={unread > 0 ? `Notifikasi, ${unread} belum dibaca` : 'Notifikasi'}
+        onPress={() => router.navigate('/notifikasi')} />
+      {unread > 0 && <View style={styles.notificationBadge} pointerEvents="none" aria-hidden>
+        <Text style={styles.notificationCount}>{unread > 99 ? '99+' : unread}</Text>
+      </View>}
+    </View>
+    {user && <Pressable accessibilityRole="button" accessibilityLabel="Buka akun" onPress={() => router.navigate('/akun')}>
+      <Avatar name={user.name} url={user.avatar_url} />
+    </Pressable>}
+  </View>;
+}
+
 function ScheduleSummary({ schedule }: { schedule: Schedule | null }) {
   const { colors, s } = useUi();
   const styles = useStyles();
@@ -93,6 +112,9 @@ function ScheduleSummary({ schedule }: { schedule: Schedule | null }) {
 }
 
 const useStyles = createThemeHook((colors) => StyleSheet.create({
+  notificationBadge: { position: 'absolute', top: -5, right: -5, minWidth: 20, borderRadius: 12, borderWidth: 2,
+    borderColor: colors.paper, backgroundColor: colors.red, paddingHorizontal: 3, alignItems: 'center' },
+  notificationCount: { color: colors.paper, fontSize: 10, fontWeight: '800', fontVariant: ['tabular-nums'] },
   date: { color: colors.blue, fontSize: 13, fontWeight: '700' },
   grid: { gap: 12 },
   wideGrid: { flexDirection: 'row' },

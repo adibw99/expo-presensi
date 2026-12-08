@@ -8,6 +8,16 @@ export const apiUrl = (process.env.EXPO_PUBLIC_API_URL || `http://${localHost}:8
 export type Envelope<T> = { data: T; message?: string };
 export type Page<T> = Envelope<T[]> & { current_page: number; last_page: number; total: number };
 
+export type AccountNotification = {
+  id: string;
+  title: string | null;
+  body: string | null;
+  created_at: string | null;
+  read_at: string | null;
+};
+
+export type NotificationPage = Page<AccountNotification> & { unread_count: number; has_notifications: boolean };
+
 export type Employee = {
   id: string;
   name: string;
@@ -140,7 +150,7 @@ export type Recap = Envelope<RecapDay[]> & { meta: { month: string; confirmation
 export type Login = Envelope<{ token: string; expires_at: string; user: Employee }>;
 
 export type ApiOptions = {
-  method?: 'GET' | 'POST' | 'PATCH';
+  method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
   body?: FormData | Record<string, string | null>;
   signal?: AbortSignal;
 };

@@ -23,13 +23,13 @@ export function Segments<T extends string>({ options, selected, onChange }: {
   </View>;
 }
 
-export function Pager({ current, last, setPage }: { current: number; last: number; setPage: (page: number) => void }) {
+export function Pager({ current, last, setPage, disabled }: { current: number; last: number; setPage: (page: number) => void; disabled?: boolean }) {
   const { s } = useUi();
   if (last <= 1) return null;
   return <View style={s.spread}>
-    <IconButton icon="chevron-back" label="Halaman sebelumnya" disabled={current <= 1} onPress={() => setPage(current - 1)} />
+    <IconButton icon="chevron-back" label="Halaman sebelumnya" disabled={disabled || current <= 1} onPress={() => setPage(current - 1)} />
     <Text style={s.label}>Halaman {current} dari {last}</Text>
-    <IconButton icon="chevron-forward" label="Halaman berikutnya" disabled={current >= last} onPress={() => setPage(current + 1)} />
+    <IconButton icon="chevron-forward" label="Halaman berikutnya" disabled={disabled || current >= last} onPress={() => setPage(current + 1)} />
   </View>;
 }
 

@@ -31,6 +31,12 @@ npm run build:apk
 
 Unduh file `.apk` dari halaman hasil build EAS untuk dipasang di perangkat Android.
 
+## Push notification Android
+
+Gunakan Firebase Android untuk package `id.go.beacukai.kualanamu.presensi`. Untuk build lokal, letakkan `google-services.json` di root atau isi `PRESENSI_GOOGLE_SERVICES_FILE` dengan path filenya. Untuk build EAS, pasang konfigurasi tersebut sebagai environment variable bertipe file dengan nama `PRESENSI_GOOGLE_SERVICES_FILE`, lalu siapkan kredensial **FCM V1** pada proyek EAS. Buat APK baru setelah konfigurasi ini terpasang. [Panduan FCM V1 Expo](https://docs.expo.dev/push-notifications/fcm-credentials/)
+
+Setelah login di APK dan memberi izin notifikasi, perangkat mendaftar otomatis ke Laravel. Ketuk hasil persetujuan atau penolakan untuk membuka rekap bulan terkait. Notifikasi pengajuan baru untuk petugas membuka antrean yang sesuai di backoffice. Backend mengirim push ketika `EXPO_PUSH_ENABLED=true` dan worker antrean berjalan. Uji dengan APK atau development build yang dikonfigurasi untuk Firebase. [Panduan pengujian Expo Push](https://docs.expo.dev/push-notifications/push-notifications-setup/)
+
 ## Pemeriksaan wajah saat presensi
 
 Pada APK Android, pemeriksaan berjalan setelah selfie diambil jika Laravel mengaktifkan verifikasi wajah untuk pegawai. Aplikasi mengambil foto registrasi berstatus disetujui lewat API dengan token sesi, lalu membandingkannya dengan selfie di perangkat. Foto registrasi dan embedding digunakan di memori selama pemeriksaan. Laravel menentukan hasil resmi presensi, termasuk percobaan ulang dan antrean UPSDM.

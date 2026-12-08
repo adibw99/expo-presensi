@@ -3,6 +3,7 @@ import { createContext, type PropsWithChildren, useCallback, useContext, useEffe
 import { Platform } from 'react-native';
 
 import { useDiagnostics } from '@/hooks/use-diagnostics';
+import { useAttendancePushRegistration } from '@/hooks/use-attendance-push';
 
 import { ApiError, type ApiOptions, type EmployeeProfile, type Envelope, type Login, request } from './api';
 
@@ -43,6 +44,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
   const [loading, setLoading] = useState(true);
   const [session, setSession] = useState<Session | null>(null);
   const current = useRef<Session | null>(null);
+  useAttendancePushRegistration(session?.token);
   const { consent, setConsent, recordApiFailure, recordRenderError } = useDiagnostics(session?.employeeId, session?.token);
 
   const update = useCallback((next: Session | null) => {

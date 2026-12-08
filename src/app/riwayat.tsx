@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -14,8 +14,17 @@ const options = [{ value: 'recap', label: 'Rekap bulanan' }, { value: 'logs', la
 type Mode = typeof options[number]['value'];
 
 export default function HistoryScreen() {
+  const { month, notification } = useLocalSearchParams<{ month?: string; notification?: string }>();
+  const currentMonth = today().slice(0, 7);
+  const initialMonth = typeof month === 'string'
+    && /^[1-9][0-9]{3}-(0[1-9]|1[0-2])$/.test(month)
+    && month <= currentMonth ? month : currentMonth;
+  return <HistoryContent key={notification ?? initialMonth} initialMonth={initialMonth} />;
+}
+
+function HistoryContent({ initialMonth }: { initialMonth: string }) {
   const { s } = useUi();
-  const [month, setMonth] = useState(() => today().slice(0, 7));
+  const [month, setMonth] = useState(initialMonth);
   const [mode, setMode] = useState<Mode>('recap');
   return <Screen title="Riwayat presensi" tabs>
     <Segments options={options} selected={mode} onChange={setMode} />
