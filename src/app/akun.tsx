@@ -77,7 +77,10 @@ export default function AccountScreen() {
     </View>
     <Button label="Keluar dari akun" icon="log-out-outline" variant="danger"
       onPress={() => { setError(''); setConfirm(true); }} />
-    {appVersion && <Text style={[s.body, styles.version]}>Versi aplikasi v {appVersion}</Text>}
+    <View style={styles.footer}>
+      {appVersion && <Text style={[s.body, styles.footerText]}>Versi {appVersion}</Text>}
+      <Text style={[s.body, styles.footerText]}>© 2026 PDAD Bea Cukai Kuala Namu</Text>
+    </View>
     <Modal visible={confirm} transparent animationType="fade" onRequestClose={closeConfirmation}>
       <View style={styles.backdrop}>
         <View style={styles.dialog} accessibilityViewIsModal>
@@ -128,7 +131,8 @@ const useStyles = createThemeHook((colors) => StyleSheet.create({
     borderWidth: 1, borderColor: 'rgba(255,255,255,0.28)', borderRadius: 14 },
   identityActionPressed: { backgroundColor: 'rgba(255,255,255,0.19)' },
   identityActionText: { color: colors.onBlue, fontWeight: '700', fontSize: 14, flexShrink: 1 },
-  version: { textAlign: 'center' },
+  footer: { gap: 2 },
+  footerText: { textAlign: 'center', fontSize: 13, lineHeight: 18 },
   backdrop: { flex: 1, backgroundColor: colors.scrim, justifyContent: 'center', alignItems: 'center', padding: 20 },
   dialog: { width: '100%', maxWidth: 360 },
   menuList: { gap: 8 },

@@ -26,13 +26,6 @@
     "plugins": [
       "expo-router",
       [
-        "expo-notifications",
-        {
-          "defaultChannel": "presensi",
-          "enableRemoteNotifications": false
-        }
-      ],
-      [
         "expo-splash-screen",
         {
           "backgroundColor": "#0C2541",

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Modal, StyleSheet, Text, View } from 'react-native';
 
+import { NotificationPermissionCard } from '@/components/notification-permission';
 import { Button, Card, Empty, IconButton, Notice, QueryStatus, Screen, Tag, useUi } from '@/components/ppnpn-ui';
 import { Pager } from '@/components/records';
 import { useApiQuery } from '@/hooks/use-api-query';
@@ -72,6 +73,7 @@ export default function NotificationsScreen() {
 
   return <Screen title="Notifikasi" refresh={saving ? undefined : query.refresh} refreshing={query.pending && Boolean(list)}
     action={<IconButton icon="refresh-outline" label="Perbarui notifikasi" onPress={query.refresh} disabled={disabled} />}>
+    <NotificationPermissionCard />
     {list && <Card>
       <Text style={s.title}>{list.unread_count} belum dibaca</Text>
       <View style={s.wrap}>

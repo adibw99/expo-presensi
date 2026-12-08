@@ -1,4 +1,5 @@
 import { router, type Href } from 'expo-router';
+import { useEffect, useRef } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { GalleryIcon, type GalleryIconName } from '@/components/gallery-artwork';
@@ -8,6 +9,7 @@ import { useApiQuery } from '@/hooks/use-api-query';
 import type { Dashboard, Envelope, NotificationPage, Schedule } from '@/lib/api';
 import { assignedShifts, recordedShift, workingShifts } from '@/lib/attendance-shifts';
 import { dateLabel, timeLabel, today } from '@/lib/format';
+import { showLocalNotification } from '@/lib/local-notifications';
 import { createThemeHook } from '@/lib/theme';
 
 const services: { title: string; subtitle: string; icon: GalleryIconName; background: 'artwork' | 'artworkMint' | 'artworkCream'; href: Href }[] = [
@@ -22,7 +24,19 @@ export default function HomeScreen() {
   const styles = useStyles();
   const wide = useWindowDimensions().width >= 720;
   const query = useApiQuery<Envelope<Dashboard>>('/dashboard');
-  const notifications = useApiQuery<Pick<NotificationPage, 'unread_count'>>('/notifications?per_page=1', { refreshOnResume: true });
+  const notifications = useApiQuery<NotificationPage>('/notifications?per_page=1', { refreshOnResume: true });
+  const latestUnread = notifications.data?.data[0];
+  const latestKey = notifications.data && (latestUnread ? `${latestUnread.created_at ?? ''}/${latestUnread.id}` : '');
+  const lastNotification = useRef<string>(undefined);
+
+  useEffect(() => {
+    if (latestKey === undefined) return;
+    const previous = lastNotification.current;
+    if (previous !== undefined && latestKey <= previous) return;
+    lastNotification.current = latestKey;
+    if (previous !== undefined) void showLocalNotification().catch(() => undefined);
+  }, [latestKey]);
+
   const dashboard = query.data?.data;
   const attendance = dashboard?.today_attendance;
   const activeShift = attendance ? recordedShift(attendance) : undefined;

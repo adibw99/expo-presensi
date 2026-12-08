@@ -1,4 +1,4 @@
-import { Stack, useRootNavigationState } from 'expo-router';
+import { Stack } from 'expo-router';
 import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router/react-navigation';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -8,7 +8,6 @@ import { Platform } from 'react-native';
 
 import { StartupScreen } from '@/components/startup-screen';
 import { AppErrorBoundary } from '@/components/app-error-boundary';
-import { useAttendancePushNavigation } from '@/hooks/use-attendance-push';
 import { watchForMockLocationOnResume } from '@/lib/location';
 import { SessionProvider, useSession } from '@/lib/session';
 import { AppThemeProvider, darkColors, lightColors, useDarkMode } from '@/lib/theme';
@@ -30,8 +29,6 @@ function Navigator() {
   const dark = useDarkMode();
   const { bg } = dark ? darkColors : lightColors;
   const [minimumElapsed, setMinimumElapsed] = useState(false);
-  const navigationReady = Boolean(useRootNavigationState()?.key);
-  useAttendancePushNavigation(signedIn && !loading && minimumElapsed && navigationReady);
   useEffect(() => {
     const timer = setTimeout(() => setMinimumElapsed(true), minimumSplashDuration);
     return () => clearTimeout(timer);

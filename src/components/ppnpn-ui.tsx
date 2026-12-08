@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image } from "expo-image";
 import { router, usePathname, type Href } from "expo-router";
-import type { ComponentProps, PropsWithChildren, ReactNode } from "react";
+import { useState, type ComponentProps, type PropsWithChildren, type ReactNode } from "react";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -343,13 +343,20 @@ const tabs = [
   { href: "/akun", title: "Akun", icon: "profile" },
 ] as const;
 
-function BottomNav() {
+const bottomNavMinHeight = 82;
+
+function BottomNav({ onHeightChange }: { onHeightChange: (height: number) => void }) {
   const { colors, s } = useUi();
   const path = usePathname();
   return (
-    <SafeAreaView edges={["bottom"]} style={s.navOuter}>
+    <SafeAreaView
+      edges={["bottom"]}
+      pointerEvents="box-none"
+      style={s.navOuter}
+      onLayout={({ nativeEvent }) => onHeightChange(nativeEvent.layout.height)}
+    >
       <View aria-hidden pointerEvents="none" style={s.navSurface} />
-      <View accessibilityRole="tablist" style={s.nav}>
+      <View accessibilityRole="tablist" pointerEvents="box-none" style={s.nav}>
         {tabs.map((tab) => {
           const selected = path === tab.href;
           const navigate = () => {
@@ -357,7 +364,7 @@ function BottomNav() {
           };
           if (tab.href === "/presensi") {
             return (
-              <View key={tab.href} style={[s.navSlot, s.centerTab]}>
+              <View key={tab.href} pointerEvents="box-none" style={[s.navSlot, s.centerTab]}>
                 <Pressable
                   accessibilityRole="tab"
                   accessibilityLabel={tab.title}
@@ -419,6 +426,7 @@ export function Screen({
   backTo?: Href;
 }>) {
   const { colors, s } = useUi();
+  const [navHeight, setNavHeight] = useState(bottomNavMinHeight);
   return (
     <SafeAreaView edges={showTabs ? ["top", "left", "right"] : undefined} style={s.screen}>
       <KeyboardAvoidingView
@@ -451,26 +459,28 @@ export function Screen({
             {action}
           </View>
         </View>
-        <ScrollView
-          style={s.flex}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={s.scroll}
-          refreshControl={
-            refresh ? (
-              <RefreshControl
-                refreshing={Boolean(refreshing)}
-                onRefresh={refresh}
-                tintColor={colors.blue}
-                colors={[colors.blue]}
-                progressBackgroundColor={colors.paper}
-              />
-            ) : undefined
-          }
-        >
-          <View style={s.content}>{children}</View>
-        </ScrollView>
-        {showTabs && <BottomNav />}
+        <View style={s.flex}>
+          <ScrollView
+            style={s.flex}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[s.scroll, showTabs && { paddingBottom: navHeight }]}
+            refreshControl={
+              refresh ? (
+                <RefreshControl
+                  refreshing={Boolean(refreshing)}
+                  onRefresh={refresh}
+                  tintColor={colors.blue}
+                  colors={[colors.blue]}
+                  progressBackgroundColor={colors.paper}
+                />
+              ) : undefined
+            }
+          >
+            <View style={s.content}>{children}</View>
+          </ScrollView>
+          {showTabs && <BottomNav onHeightChange={setNavHeight} />}
+        </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -688,7 +698,11 @@ const createSharedStyles = (colors: ThemeColors) =>
     },
     multiline: { minHeight: 96, textAlignVertical: "top" },
     navOuter: {
-      position: "relative",
+      position: "absolute",
+      right: 0,
+      bottom: 0,
+      left: 0,
+      zIndex: 1,
     },
     navSurface: {
       position: "absolute",
@@ -706,7 +720,7 @@ const createSharedStyles = (colors: ThemeColors) =>
       width: "100%",
       alignSelf: "center",
       alignItems: "flex-end",
-      minHeight: 82,
+      minHeight: bottomNavMinHeight,
       paddingTop: 3,
       paddingBottom: 6,
       paddingHorizontal: 3,
