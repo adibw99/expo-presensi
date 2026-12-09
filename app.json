@@ -2,7 +2,7 @@
   "expo": {
     "name": "PPNPN BeKNO",
     "slug": "presensi",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "orientation": "portrait",
     "icon": "./assets/images/ppnpn-icon.png",
     "scheme": "presensi",
@@ -62,7 +62,8 @@
       ],
       "expo-asset",
       "expo-secure-store",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,

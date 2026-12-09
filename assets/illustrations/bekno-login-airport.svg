@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450">
+  <title>Bandara Kuala Namu</title>
+  <path fill="#0A1D39" d="M0 0h900v450H0z"/>
+  <path fill="#102D51" d="M0 155h115l24 12h50l40-20h71l44-16h97l44 19h87l53 35h133l51-13h91v278H0z"/>
+  <path fill="#15375D" d="M0 212h128l56-16h120l56-18h110l67 19h145l46-14h79l93 27v240H0z"/>
+
+  <g fill="none" stroke="#40698C" stroke-linecap="round" opacity=".6">
+    <path d="M11 149h27m-9 10h51m144-87h33m-14 8h47m38 72h42m414-64h28m-40 9h22"/>
+    <path d="M98 158c37-16 71-32 102-47" stroke-dasharray="2 9" stroke-width="2"/>
+  </g>
+  <path fill="#85ADCD" d="M159 113l29-9-12-16 6-2 24 13 24-7c8-2 11 2 4 6l-23 10-10 15-8 2 4-13-24 7-15-1-5-4z"/>
+
+  <g>
+    <path fill="#2B527B" d="M108 171h28l-5 110h-18z"/>
+    <path fill="#496F91" d="M108 171h10l2 110h-7z"/>
+    <path stroke="#78A5CA" stroke-width="2" d="M122 119v23"/>
+    <path fill="#7196B9" d="m98 153 7-10 17-6 18 6 7 10z"/>
+    <path fill="#183957" d="M98 153h49l-7 18h-35z"/>
+    <path fill="#688AA8" d="M105 171h35l-4 7h-28z"/>
+    <path stroke="#577BA0" stroke-width="2" d="m111 153 3 17m7-17v17m10-17-2 17"/>
+    <path fill="#EAC465" d="M120 118h4v3h-4z"/>
+  </g>
+
+  <g>
+    <path fill="#244A73" d="M0 282l65-25 65 24c58-46 145-50 203-9 44-20 86-20 131 1l40 20v71H0z"/>
+    <path fill="#34618D" d="M0 304h504v60H0z"/>
+    <path fill="#234A71" d="M130 281c58-46 145-50 203-9v92H130z"/>
+    <path fill="#193B60" d="M333 272c44-20 86-20 131 1l40 20v71H333z"/>
+    <path fill="none" stroke="#789EBE" stroke-width="4" stroke-linecap="round" d="m0 282 65-25 65 24c58-46 145-50 203-9 44-20 86-20 131 1l40 20"/>
+    <path fill="none" stroke="#51799E" stroke-width="2" d="M2 305h499M1 331h500m-483-36v66m23-72v72m24-75v75m24-72v72m24-65v65m39-88v88m25-100v100m25-106v106m25-108v108m25-104v104m25-97v97m25-87v87m25-85v85m27-91v91m27-95v95m27-95v95m27-90v90m27-77v77"/>
+    <path fill="#163453" d="M155 329h42v35h-42zm90 0h43v35h-43z"/>
+    <path fill="#DDB969" opacity=".75" d="M22 318h16v3H22zm47 0h16v3H69zm107-7h22v3h-22zm72-1h21v3h-21zm122 9h17v3h-17z"/>
+    <path fill="#305577" d="m703 279 62-45 135 29v101H703z"/>
+    <path fill="#234666" d="M765 234v130h135V263z"/>
+    <path fill="none" stroke="#658BAC" stroke-width="4" d="m703 279 62-45 135 29"/>
+    <path fill="#102F52" d="M790 295h73v69h-73z"/>
+    <path fill="#C39B55" d="M837 334h24v30h-24z"/>
+    <path fill="#B2884B" d="M864 327h36v37h-36z"/>
+    <path stroke="#876A41" stroke-width="2" d="M844 338v20m7-20v20m20-26v26m8-26v26m8-26v26"/>
+  </g>
+
+  <path fill="#132C4D" d="M0 364h900v86H0z"/>
+  <path fill="#1B3D64" d="M0 386h900v9H0zm0 29 322-24-150 31H0z"/>
+  <path fill="#C39C4C" d="M0 405l288-24h33L0 409z"/>
+
+</svg>

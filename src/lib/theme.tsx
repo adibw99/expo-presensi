@@ -16,6 +16,7 @@ export const lightColors = {
   controlBorder: '#DFE7EF',
   sky: '#EAF3FE',
   gold: '#F8C94A',
+  goldOnBlue: '#FFDA70',
   onGold: '#0C2541',
   onBlue: '#FFFFFF',
   onBlueMuted: '#E4EDF7',

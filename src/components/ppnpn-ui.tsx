@@ -743,6 +743,7 @@ const createSharedStyles = (colors: ThemeColors) =>
       alignItems: "center",
       justifyContent: "center",
       backgroundColor: colors.navArtwork,
+      transform: [{ translateY: 2 }],
     },
     tabPressed: { opacity: 0.65 },
     centerTab: {
@@ -762,7 +763,7 @@ const createSharedStyles = (colors: ThemeColors) =>
       justifyContent: "center",
       boxShadow: colors.shadow,
     },
-    centerIconSelected: { backgroundColor: colors.deepBlue },
+    centerIconSelected: { backgroundColor: colors.mediumBlue, borderColor: colors.sky },
     tabText: {
       color: colors.mute,
       fontWeight: "700",

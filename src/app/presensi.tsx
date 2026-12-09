@@ -244,7 +244,7 @@ function AttendanceClock({ mode }: { mode?: 'WFA' | 'WFO' }) {
   }, []));
   return <>
     <View style={s.spread}>
-      <View style={[s.row, s.flex]}><Icon name="calendar-outline" size={17} color={colors.gold} /><Text style={styles.date}>{dateLabel(today(now), 'long')}</Text></View>
+      <View style={[s.row, s.flex]}><Icon name="calendar-outline" size={17} color={colors.goldOnBlue} /><Text style={styles.date}>{dateLabel(today(now), 'long')}</Text></View>
       {mode && <Tag tone="gold">{mode}</Tag>}
     </View>
     <View style={s.row}><Text style={styles.clock}>{clock(now)}</Text><Text style={styles.wib}>WIB</Text></View>
@@ -252,9 +252,9 @@ function AttendanceClock({ mode }: { mode?: 'WFA' | 'WFO' }) {
 }
 
 const useStyles = createThemeHook((colors) => StyleSheet.create({
-  clockCard: { padding: 17, backgroundColor: colors.deepBlue, borderRadius: 21, gap: 10 },
+  clockCard: { padding: 17, backgroundColor: colors.mediumBlue, borderRadius: 21, gap: 10 },
   date: { color: colors.onBlueMuted, fontSize: 14, fontWeight: '700', flexShrink: 1 },
   clock: { color: colors.onBlue, fontSize: 40, fontWeight: '800', letterSpacing: 0.4, fontVariant: ['tabular-nums'] },
-  wib: { color: colors.gold, fontSize: 14, fontWeight: '800' },
+  wib: { color: colors.goldOnBlue, fontSize: 14, fontWeight: '800' },
   photo: { width: 110, height: 108, borderRadius: 13, backgroundColor: colors.sky },
 }));

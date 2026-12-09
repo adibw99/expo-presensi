@@ -69,7 +69,6 @@ export default function AccountScreen() {
           <Text style={[s.title, s.flex]}>Foto presensi</Text>
           <Tag tone={user.is_camera_enabled ? 'blue' : 'gray'}>{user.is_camera_enabled ? 'Wajib' : 'Opsional'}</Tag>
         </View>
-        <AccountLink title="Ubah kata sandi" icon="lock-closed-outline" href="/ubah-kata-sandi" />
       </>}
       <AccountLink title="Panduan penggunaan" icon="school-outline" href="/tutorial" />
       <AccountLink title="Kebijakan Privasi" icon="shield-checkmark-outline" href="/kebijakan-privasi" />

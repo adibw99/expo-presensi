@@ -2,9 +2,11 @@ import { Image } from 'expo-image';
 import { type ComponentRef, useLayoutEffect, useRef, useState } from 'react';
 import { type NativeScrollEvent, type NativeSyntheticEvent, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { CardPortraitImage } from '@/components/card-photo';
 import { IconButton, useUi } from '@/components/ppnpn-ui';
 import { djbcEmblem, kualaNamuLogo, kualaNamuOfficeQr } from '@/constants/branding';
 import { type Employee, mediaUrl } from '@/lib/api';
+import { type CardPhotoCrop, defaultCardPhotoCrop } from '@/lib/card-photo';
 import {
   cardColors, cardDirectorate, cardEmployeeType, cardHeight, cardMinistry, cardOffice, cardOfficeSite, cardReturnMessage, cardWidth,
 } from '@/lib/employee-card';
@@ -13,7 +15,9 @@ import { initials } from '@/lib/format';
 const sides = ['Tampak depan', 'Tampak belakang'] as const;
 type CardSide = 0 | 1;
 
-export function EmployeeCardPreview({ employee }: { employee: Employee }) {
+export function EmployeeCardPreview({ employee, crop = defaultCardPhotoCrop, onPortraitRatio }: {
+  employee: Employee; crop?: CardPhotoCrop; onPortraitRatio?: (ratio: number) => void;
+}) {
   const { colors } = useUi();
   const [width, setWidth] = useState(0);
   const [side, setSide] = useState<CardSide>(0);
@@ -39,7 +43,7 @@ export function EmployeeCardPreview({ employee }: { employee: Employee }) {
         {sides.map((label, index) => (
           <View key={label} style={{ width }} aria-hidden={side !== index}
             accessibilityElementsHidden={side !== index} importantForAccessibility={side === index ? 'auto' : 'no-hide-descendants'}>
-            {index === 0 ? <Front employee={employee} /> : <Back />}
+            {index === 0 ? <Front employee={employee} crop={crop} onPortraitRatio={onPortraitRatio} /> : <Back />}
           </View>
         ))}
       </ScrollView>}
@@ -54,7 +58,9 @@ export function EmployeeCardPreview({ employee }: { employee: Employee }) {
   </View>;
 }
 
-function Front({ employee }: { employee: Employee }) {
+function Front({ employee, crop, onPortraitRatio }: {
+  employee: Employee; crop: CardPhotoCrop; onPortraitRatio?: (ratio: number) => void;
+}) {
   const photo = mediaUrl(employee.avatar_url);
   return <View style={[styles.card, styles.front]}>
     <View style={styles.header}>
@@ -64,10 +70,11 @@ function Front({ employee }: { employee: Employee }) {
         <Text style={styles.ministry} maxFontSizeMultiplier={1.2}>{cardMinistry}</Text>
       </View>
     </View>
-    <View style={styles.portrait}>
+    <View style={styles.portrait} onLayout={({ nativeEvent: { layout } }) => {
+      if (layout.width > 0 && layout.height > 0) onPortraitRatio?.(layout.width / layout.height);
+    }}>
       <Text style={styles.initials}>{initials(employee.name)}</Text>
-      {photo && <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory"
-        accessibilityLabel="Foto profil pegawai" />}
+      {photo && <CardPortraitImage uri={photo} crop={crop} />}
     </View>
     <View style={styles.identity}>
       <Text style={styles.name} numberOfLines={2} maxFontSizeMultiplier={1.2}>{employee.name}</Text>

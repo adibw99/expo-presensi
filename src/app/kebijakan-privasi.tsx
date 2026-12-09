@@ -22,7 +22,7 @@ export default function PrivacyScreen() {
     </Card>
     <Card>
       <Section title="Laporan bug dan crash" />
-      <Text style={s.body}>Jika Anda menyetujui pengiriman laporan, sistem kantor menerima identitas akun dari sesi, merek dan model perangkat jika tersedia, versi sistem dan aplikasi, waktu kejadian, posisi pada log JavaScript, serta status respons API yang bermasalah. Admin dan Super Admin dapat mengakses laporan untuk menelusuri gangguan.</Text>
+      <Text style={s.body}>Jika Anda menyetujui pengiriman laporan, sistem kantor menerima identitas akun dari sesi, merek dan model perangkat jika tersedia, versi sistem dan aplikasi, waktu kejadian, posisi pada log JavaScript, serta status respons API yang bermasalah. Operator Aplikasi dapat mengakses laporan untuk menelusuri gangguan.</Text>
       <Text style={s.body}>Kata sandi, token, NIK, alamat, lokasi, foto, lampiran, dan isi lengkap respons API dikecualikan dari laporan. Anda dapat mengubah persetujuan kapan saja melalui Akun → Pengaturan Privasi.</Text>
     </Card>
     <Card>

@@ -7,6 +7,7 @@ import { Platform } from 'react-native';
 import { djbcEmblem, kualaNamuLogo, kualaNamuOfficeQr } from '@/constants/branding';
 
 import { type Employee, mediaUrl } from './api';
+import { cardPhotoPlacement, type CardPhotoCrop, defaultCardPhotoCrop } from './card-photo';
 import { initials } from './format';
 import { readImageDataUri } from './image-data';
 
@@ -36,9 +37,10 @@ function escapeHtml(text: string) {
   return text.replace(/[&<>"']/g, (character) => htmlCharacters[character]);
 }
 
-function cardHtml(employee: Employee, emblemUri: string, officeLogoUri: string, qrUri: string, photoUri?: string) {
+function cardHtml(employee: Employee, emblemUri: string, officeLogoUri: string, qrUri: string, photoUri: string | undefined, crop: CardPhotoCrop) {
+  const { size, left, top, positionX, positionY } = cardPhotoPlacement(crop);
   const portrait = photoUri
-    ? `<img src="${escapeHtml(photoUri)}" alt="Foto profil" />`
+    ? `<img src="${escapeHtml(photoUri)}" alt="Foto profil" style="width:${size};height:${size};left:${left};top:${top};object-position:${positionX} ${positionY}" />`
     : `<span>${escapeHtml(initials(employee.name))}</span>`;
 
   return `<!DOCTYPE html>
@@ -59,7 +61,7 @@ function cardHtml(employee: Employee, emblemUri: string, officeLogoUri: string, 
     header strong { display: block; font-size: 6.3pt; line-height: 1.12; text-transform: uppercase; }
     header p { margin: 0.8mm 0 0; font-size: 5.1pt; line-height: 1.15; text-transform: uppercase; color: ${cardColors.muted}; }
     .portrait { position: relative; display: grid; place-items: center; flex: 1; min-height: 0; overflow: hidden; border-radius: 1.8mm; background: ${cardColors.portrait}; color: ${cardColors.blue}; font-size: 25pt; font-weight: bold; }
-    .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .portrait img { position: absolute; object-fit: cover; }
     .identity { border-top: 0.65mm solid ${cardColors.gold}; padding-top: 1.5mm; }
     .identity strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 12pt; line-height: 1.12; overflow-wrap: anywhere; }
     .identity p, .identity small { display: block; margin: 0.8mm 0 0; color: ${cardColors.muted}; font-size: 6.5pt; }
@@ -135,7 +137,7 @@ async function printAsset(module: number) {
   return `data:image/png;base64,${base64}`;
 }
 
-export async function printEmployeeCard(employee: Employee) {
+export async function printEmployeeCard(employee: Employee, crop = defaultCardPhotoCrop) {
   const [emblemUri, officeLogoUri, qrUri] = await Promise.all([
     printAsset(djbcEmblem),
     printAsset(kualaNamuLogo),
@@ -143,7 +145,7 @@ export async function printEmployeeCard(employee: Employee) {
   ]);
   const photoUrl = mediaUrl(employee.avatar_url);
   if (Platform.OS === 'web') {
-    await printInBrowser(cardHtml(employee, emblemUri, officeLogoUri, qrUri, photoUrl));
+    await printInBrowser(cardHtml(employee, emblemUri, officeLogoUri, qrUri, photoUrl, crop));
     return;
   }
 
@@ -153,7 +155,7 @@ export async function printEmployeeCard(employee: Employee) {
     if (!response.ok) throw new Error('Foto profil belum dapat dimuat untuk dicetak.');
     photoUri = await readImageDataUri(response);
   }
-  const html = cardHtml(employee, emblemUri, officeLogoUri, qrUri, photoUri);
+  const html = cardHtml(employee, emblemUri, officeLogoUri, qrUri, photoUri, crop);
   if (Platform.OS === 'android') {
     const { uri } = await printToFileAsync({ html, width: 595, height: 842 });
     await printAsync({ uri });

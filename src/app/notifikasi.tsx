@@ -84,7 +84,7 @@ export default function NotificationsScreen() {
       </View>
     </Card>}
     <QueryStatus pending={query.pending} error={query.error} hasData={Boolean(list)} retry={query.refresh} />
-    {actionError && !confirmation && <Notice tone="red">{actionError}</Notice>}
+    {actionError && !confirmation ? <Notice tone="red">{actionError}</Notice> : null}
     {list?.total === 0 && <Card><Empty title="Belum ada notifikasi" icon="notifications-outline" /></Card>}
     {list?.data.map((item) => <NotificationCard key={item.id} item={item} disabled={disabled}
       markRead={() => void apply({ kind: 'read', item })} deleteItem={() => showDelete(item)} />)}
@@ -98,7 +98,7 @@ export default function NotificationsScreen() {
             <Text style={s.title} accessibilityRole="header">
               {confirmation.item ? 'Hapus notifikasi ini?' : 'Hapus semua notifikasi?'}
             </Text>
-            {actionError && <Notice tone="red">{actionError}</Notice>}
+            {actionError ? <Notice tone="red">{actionError}</Notice> : null}
             <Button label={confirmation.item ? 'Hapus notifikasi' : 'Hapus semua'} icon="trash-outline" variant="danger"
               busy={saving} onPress={() => void apply(confirmation)} />
             <Button label="Batal" variant="outline" disabled={saving} onPress={closeConfirmation} />
@@ -124,7 +124,7 @@ function NotificationCard({ item, disabled, markRead, deleteItem }: {
       <Text style={[s.title, s.flex]}>{title}</Text>
       {!item.read_at && <Tag>Belum dibaca</Tag>}
     </View>
-    {item.body && <Text style={s.body}>{item.body}</Text>}
+    {item.body ? <Text style={s.body}>{item.body}</Text> : null}
     <View style={s.spread}>
       <View style={s.flex}>
         {date && Number.isFinite(date.getTime()) && <Text style={s.body}>{dateLabel(today(date), 'short')} · {timeLabel(clock(date))} WIB</Text>}
